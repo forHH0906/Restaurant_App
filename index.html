@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>착한식당 - 착한가격업소 찾기</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 헤더 -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">🍽️</span>
+                    착한식당
+                </h1>
+                <p class="tagline">착한 가격, 따뜻한 마음</p>
+            </div>
+        </header>
+
+        <!-- 검색 섹션 -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="식당명, 메뉴, 지역으로 검색..." autocomplete="off">
+                    <button id="searchBtn" class="search-btn">
+                        <span>🔍</span>
+                    </button>
+                </div>
+
+                <!-- 필터 옵션 -->
+                <div class="filter-container">
+                    <select id="regionFilter" class="filter-select">
+                        <option value="">전체 지역</option>
+                    </select>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">전체 업종</option>
+                    </select>
+                    <button id="resetFilter" class="reset-btn">초기화</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 통계 섹션 -->
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalCount">0</span>
+                    <span class="stat-label">전체 업소</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="filteredCount">0</span>
+                    <span class="stat-label">검색 결과</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="regionCount">0</span>
+                    <span class="stat-label">지역</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 메인 컨텐츠 -->
+        <main class="main-content">
+            <div class="restaurant-grid" id="restaurantGrid">
+                <!-- 식당 카드들이 동적으로 추가됨 -->
+            </div>
+
+            <!-- 로딩 인디케이터 -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>착한식당을 불러오는 중...</p>
+            </div>
+
+            <!-- 결과 없음 -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <span class="no-results-icon">🔍</span>
+                <p>검색 결과가 없습니다.</p>
+                <p class="no-results-hint">다른 검색어나 필터를 시도해보세요.</p>
+            </div>
+        </main>
+
+        <!-- 상세 모달 -->
+        <div class="modal" id="detailModal">
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">&times;</button>
+                <div class="modal-header">
+                    <h2 id="modalTitle">식당명</h2>
+                    <span class="modal-category" id="modalCategory">업종</span>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-info">
+                        <div class="info-row">
+                            <span class="info-icon">📍</span>
+                            <span class="info-text" id="modalAddress">주소</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📞</span>
+                            <span class="info-text" id="modalPhone">전화번호</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">🏷️</span>
+                            <span class="info-text" id="modalRegion">지역</span>
+                        </div>
+                    </div>
+                    <div class="modal-menu">
+                        <h3>착한가격 메뉴</h3>
+                        <div class="menu-list" id="modalMenuList">
+                            <!-- 메뉴 아이템들 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-map" id="btnMap">
+                        <span>🗺️</span> 지도에서 보기
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 푸터 -->
+        <footer class="footer">
+            <p>데이터 출처: <a href="https://www.data.go.kr/data/3045247/fileData.do" target="_blank">공공데이터포털 - 행정안전부 착한가격업소</a></p>
+            <p class="copyright">© 2026 착한식당 앱</p>
+        </footer>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
